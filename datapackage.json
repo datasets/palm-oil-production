@@ -1,0 +1,1019 @@
+{
+  "name": "palm-oil-production",
+  "title": "Palm Oil Production by Country",
+  "description": "Palm oil production, fruit harvest and harvested area for 45 countries since 1961. Nigeria once made 45% of the world's palm oil and now makes under 2%; Indonesia makes 59%.",
+  "keywords": [
+    "palm oil production by country",
+    "palm oil producers",
+    "largest palm oil producers",
+    "indonesia palm oil production",
+    "malaysia palm oil production",
+    "nigeria palm oil production",
+    "oil palm area harvested",
+    "palm oil yield per hectare"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FAO, FAOSTAT: Crops and livestock products",
+      "path": "https://www.fao.org/faostat/en/#data/QCL"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 550,
+    "gate": {
+      "minRows": 45,
+      "key": [
+        "country"
+      ],
+      "maxKeyLoss": 0,
+      "dateField": "year",
+      "resources": {
+        "data/countries.csv": {
+          "minRows": 2790,
+          "key": [
+            "country",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        },
+        "data/regions.csv": {
+          "minRows": 1250,
+          "key": [
+            "region",
+            "year"
+          ],
+          "maxKeyLoss": 0,
+          "dateField": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/summary.csv",
+      "name": "summary",
+      "title": "Latest palm oil production, one row per country",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO 3166-1 country code.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Newest year with palm oil figures. The columns up to palm_oil_tonnes_per_ha are for this year.",
+            "constraints": {
+              "required": true,
+              "minimum": 1961
+            }
+          },
+          {
+            "name": "palm_oil_tonnes",
+            "type": "number",
+            "description": "Palm oil produced in that year, in tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_world_percent",
+            "type": "number",
+            "description": "Share of the world's palm oil production that year, %. Worked out here.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "oil_palm_area_ha",
+            "type": "number",
+            "description": "Area of oil palm harvested in that year, in hectares.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_per_ha",
+            "type": "number",
+            "description": "Tonnes of palm oil per hectare of oil palm harvested. Worked out here. Rough where the area is an estimate or unofficial; see oil_palm_area_ha_status in countries.csv.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_ten_years_earlier",
+            "type": "number",
+            "description": "Palm oil produced ten years before, in tonnes. Blank if there is no figure.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "change_over_ten_years_percent",
+            "type": "number",
+            "description": "Change in palm oil production over those ten years, %. Blank if there is no earlier figure, or it was zero."
+          },
+          {
+            "name": "peak_year",
+            "type": "integer",
+            "description": "Year with the highest palm oil production on record here; the latest one if tied.",
+            "constraints": {
+              "minimum": 1961
+            }
+          },
+          {
+            "name": "peak_palm_oil_tonnes",
+            "type": "number",
+            "description": "Palm oil produced in the peak year, in tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "last_year_with_figure",
+            "type": "integer",
+            "description": "Last year with a palm oil figure for the country.",
+            "constraints": {
+              "minimum": 1961
+            }
+          },
+          {
+            "name": "last_palm_oil_tonnes",
+            "type": "number",
+            "description": "Palm oil produced in that last year, in tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_status",
+            "type": "string",
+            "description": "Where the newest palm oil figure comes from: official (reported by the country), estimated or imputed (worked out by FAO), external (from another organisation, FAO's \"unofficial figure\").",
+            "constraints": {
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "external",
+                "missing"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Palm oil, fruit and area harvested by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "Three-letter ISO 3166-1 country code.",
+            "constraints": {
+              "required": true,
+              "pattern": "[A-Z]{3}"
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year.",
+            "constraints": {
+              "required": true,
+              "minimum": 1961
+            }
+          },
+          {
+            "name": "palm_oil_tonnes",
+            "type": "number",
+            "description": "Palm oil produced, in tonnes. Oil from the flesh of the fruit; palm kernel oil is not included. Blank for 2024, which FAO has not published yet, and where FAO has no figure.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "oil_palm_fruit_tonnes",
+            "type": "number",
+            "description": "Oil palm fruit harvested, in tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "oil_palm_area_ha",
+            "type": "number",
+            "description": "Area of oil palm harvested, in hectares. It leaves out trees too young to bear fruit.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fruit_yield_kg_per_ha",
+            "type": "number",
+            "description": "Fruit harvested per hectare, in kilograms, as FAO gives it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_world_percent",
+            "type": "number",
+            "description": "Share of the world's palm oil production that year, %. Worked out here.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_per_ha",
+            "type": "number",
+            "description": "Tonnes of palm oil per hectare of oil palm harvested. Worked out here. Rough where the area is an estimate or unofficial; see oil_palm_area_ha_status in countries.csv.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_status",
+            "type": "string",
+            "description": "Where the palm oil figure comes from: official (reported by the country), estimated or imputed (worked out by FAO), external (from another organisation, FAO's \"unofficial figure\") or missing. Blank if FAO has no row.",
+            "constraints": {
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "external",
+                "missing"
+              ]
+            }
+          },
+          {
+            "name": "oil_palm_area_ha_status",
+            "type": "string",
+            "description": "The same for the area harvested.",
+            "constraints": {
+              "enum": [
+                "official",
+                "estimated",
+                "imputed",
+                "external",
+                "missing"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Palm oil, fruit and area harvested for the world, continents and country groups",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region",
+            "type": "string",
+            "description": "World, continent, region or group, named as FAO names it.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region_type",
+            "type": "string",
+            "description": "world, continent, subregion, country group (such as least developed countries; these overlap) or combined area (China with Hong Kong, Macao and Taiwan).",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "world",
+                "continent",
+                "subregion",
+                "country group",
+                "combined area"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year.",
+            "constraints": {
+              "required": true,
+              "minimum": 1961
+            }
+          },
+          {
+            "name": "palm_oil_tonnes",
+            "type": "number",
+            "description": "Palm oil produced, in tonnes. Oil from the flesh of the fruit; palm kernel oil is not included. Blank for 2024, which FAO has not published yet, and where FAO has no figure.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "oil_palm_fruit_tonnes",
+            "type": "number",
+            "description": "Oil palm fruit harvested, in tonnes.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "oil_palm_area_ha",
+            "type": "number",
+            "description": "Area of oil palm harvested, in hectares. It leaves out trees too young to bear fruit.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fruit_yield_kg_per_ha",
+            "type": "number",
+            "description": "Fruit harvested per hectare, in kilograms, as FAO gives it.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "share_of_world_percent",
+            "type": "number",
+            "description": "Share of the world's palm oil production that year, %. Worked out here.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "palm_oil_tonnes_per_ha",
+            "type": "number",
+            "description": "Tonnes of palm oil per hectare of oil palm harvested. Worked out here. Rough where the area is an estimate or unofficial; see oil_palm_area_ha_status in countries.csv.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "share-of-world",
+      "title": "Nigeria made 45% of the world's palm oil in 1961. Now it makes under 2%",
+      "description": "Share of the palm oil produced in the world each year. Malaysia passed Nigeria in 1971 and made more than half of the world's palm oil throughout the 1980s. Indonesia has led every year since 2009 and made 59% of it in 2023. Nigeria's own output has more than doubled since 1961.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": {
+              "field": "country",
+              "oneOf": [
+                "Nigeria",
+                "Indonesia",
+                "Malaysia"
+              ]
+            }
+          },
+          {
+            "filter": "isValid(datum.share_of_world_percent) && datum.share_of_world_percent !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "toNumber(datum.share_of_world_percent) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country === 'Nigeria' ? 'Nigeria' : datum.country === 'Indonesia' ? 'Indonesia' : datum.country === 'Malaysia' ? 'Malaysia' : ''",
+            "as": "lab"
+          },
+          {
+            "calculate": "datum.lab === 'Nigeria' ? 0 : datum.lab === 'Indonesia' ? 0 : datum.lab === 'Malaysia' ? 0 : 0",
+            "as": "ldy"
+          },
+          {
+            "window": [
+              {
+                "op": "lag",
+                "field": "x",
+                "as": "px"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          },
+          {
+            "calculate": "isValid(datum.px) && datum.x - datum.px > 1.5 ? 1 : 0",
+            "as": "brk"
+          },
+          {
+            "window": [
+              {
+                "op": "sum",
+                "field": "brk",
+                "as": "seg"
+              }
+            ],
+            "sort": [
+              {
+                "field": "x"
+              }
+            ],
+            "groupby": [
+              "lab"
+            ]
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Share of world palm oil, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Nigeria",
+                    "Indonesia",
+                    "Malaysia"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              },
+              "detail": {
+                "field": "seg",
+                "type": "nominal"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Share of world palm oil, %",
+                  "format": ",.1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "count",
+                    "as": "nseg"
+                  }
+                ],
+                "groupby": [
+                  "lab",
+                  "seg"
+                ]
+              },
+              {
+                "filter": "datum.nseg === 1"
+              }
+            ],
+            "mark": {
+              "type": "point",
+              "filled": true,
+              "size": 22,
+              "opacity": 1
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Share of world palm oil, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Nigeria",
+                    "Indonesia",
+                    "Malaysia"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ],
+                "groupby": [
+                  "lab"
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "dy": {
+                "expr": "datum.ldy"
+              },
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Share of world palm oil, %",
+                "scale": {
+                  "zero": true,
+                  "domainMax": 70
+                },
+                "axis": {
+                  "tickCount": 6,
+                  "format": ",.0f"
+                }
+              },
+              "text": {
+                "field": "lab"
+              },
+              "color": {
+                "field": "lab",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Nigeria",
+                    "Indonesia",
+                    "Malaysia"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#2563eb",
+                    "#c2410c"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "world-output",
+      "title": "The world makes over 50 times as much palm oil as in 1961: 80 million tonnes a year",
+      "description": "Palm oil produced each year, in millions of tonnes. In 1961 the world made 1.5 million tonnes. Indonesia and Malaysia together made 66 million tonnes in 2023, more than four-fifths of the total. Output rose by 35 million tonnes in the ten years to 2019 and has hardly grown since.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "filter": "isValid(datum.palm_oil_tonnes) && datum.palm_oil_tonnes !== ''"
+          },
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "x"
+          },
+          {
+            "calculate": "datum.country === 'Indonesia' || datum.country === 'Malaysia' ? datum.country : 'Everyone else'",
+            "as": "g"
+          },
+          {
+            "calculate": "toNumber(datum.palm_oil_tonnes) / 1e6",
+            "as": "t"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "t",
+                "as": "v"
+              }
+            ],
+            "groupby": [
+              "x",
+              "g"
+            ]
+          },
+          {
+            "calculate": "datum.g === 'Indonesia' ? 0 : datum.g === 'Malaysia' ? 1 : 2",
+            "as": "o"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "sum",
+                "field": "v",
+                "as": "total"
+              }
+            ],
+            "groupby": [
+              "x"
+            ]
+          },
+          {
+            "stack": "v",
+            "groupby": [
+              "x"
+            ],
+            "sort": [
+              {
+                "field": "o"
+              }
+            ],
+            "as": [
+              "y0",
+              "y1"
+            ]
+          },
+          {
+            "calculate": "(datum.y0 + datum.y1) / 2",
+            "as": "mid"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "x",
+            "type": "quantitative",
+            "title": null,
+            "axis": {
+              "grid": false,
+              "tickCount": 8,
+              "format": "d"
+            },
+            "scale": {
+              "nice": false,
+              "zero": false
+            }
+          },
+          "color": {
+            "field": "g",
+            "type": "nominal",
+            "legend": null,
+            "scale": {
+              "domain": [
+                "Indonesia",
+                "Malaysia",
+                "Everyone else"
+              ],
+              "range": [
+                "#2563eb",
+                "#c2410c",
+                "#8b929d"
+              ]
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "opacity": 0.85
+            },
+            "encoding": {
+              "y": {
+                "field": "y0",
+                "type": "quantitative",
+                "title": "Palm oil, million tonnes",
+                "axis": {
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domainMax": 90
+                }
+              },
+              "y2": {
+                "field": "y1"
+              },
+              "tooltip": [
+                {
+                  "field": "g",
+                  "title": "Country"
+                },
+                {
+                  "field": "x",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "title": "Million tonnes",
+                  "format": ".1f"
+                },
+                {
+                  "field": "total",
+                  "title": "World, million tonnes",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "joinaggregate": [
+                  {
+                    "op": "max",
+                    "field": "x",
+                    "as": "lastx"
+                  }
+                ]
+              },
+              {
+                "filter": "datum.x - datum.lastx == 0"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "baseline": "middle",
+              "dx": 7,
+              "fontSize": 13,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "y": {
+                "field": "mid",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "g"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "oil-per-hectare",
+      "title": "A hectare of oil palm yields 0.3 tonnes of oil in Nigeria and 3.3 in Indonesia",
+      "description": "Palm oil made in 2023 for each hectare of oil palm harvested, in ten of the eleven largest producers. Treat it as a rough guide: half of the ten areas, including those for Nigeria and Indonesia, are estimates or unofficial figures. Honduras is left out because its oil looks too high for the fruit it harvests.",
+      "resources": [
+        "countries"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": {
+          "step": 24
+        },
+        "transform": [
+          {
+            "filter": "toNumber(datum.year) == 2023"
+          },
+          {
+            "filter": "isValid(datum.palm_oil_tonnes_per_ha) && datum.palm_oil_tonnes_per_ha !== ''"
+          },
+          {
+            "calculate": "(toNumber(datum.palm_oil_tonnes_per_ha)) / 1",
+            "as": "v"
+          },
+          {
+            "calculate": "datum.country",
+            "as": "lab"
+          },
+          {
+            "calculate": "toNumber(datum.palm_oil_tonnes)",
+            "as": "size"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "size",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 11 && datum.country !== 'Honduras'"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "lab",
+            "type": "nominal",
+            "title": null,
+            "sort": {
+              "field": "v",
+              "op": "max",
+              "order": "descending"
+            },
+            "axis": {
+              "ticks": false,
+              "domain": false,
+              "labelLimit": 220,
+              "labelFontSize": 12
+            }
+          },
+          "x": {
+            "field": "v",
+            "type": "quantitative",
+            "title": "Tonnes of palm oil per hectare harvested, 2023",
+            "axis": {
+              "tickCount": 6,
+              "grid": false
+            },
+            "scale": {
+              "domainMax": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": {
+                    "field": "lab",
+                    "oneOf": [
+                      "Nigeria"
+                    ]
+                  },
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "lab",
+                  "title": "Country"
+                },
+                {
+                  "field": "v",
+                  "title": "Tonnes of palm oil per hectare harvested, 2023",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": {
+                "expr": "datum.v < 0 ? 'right' : 'left'"
+              },
+              "dx": {
+                "expr": "datum.v < 0 ? -5 : 5"
+              },
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

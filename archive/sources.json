@@ -1,0 +1,32 @@
+{
+ "retrieved": "2026-12-23",
+ "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+ "files": [
+  {
+   "name": "faostat-extract.csv",
+   "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+   "zipBytes": 33921825,
+   "zipSha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+   "fileDate": "2025-12-23",
+   "rowsKept": 15851,
+   "itemElementCodes": [
+    [
+     "257",
+     "5510"
+    ],
+    [
+     "254",
+     "5510"
+    ],
+    [
+     "254",
+     "5312"
+    ],
+    [
+     "254",
+     "5412"
+    ]
+   ]
+  }
+ ]
+}

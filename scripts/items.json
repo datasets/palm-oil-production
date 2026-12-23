@@ -1,0 +1,70 @@
+{
+ "file": "countries",
+ "tolerance": [
+  [
+   1961,
+   0.01
+  ]
+ ],
+ "keep": [
+  [
+   "257",
+   "5510"
+  ],
+  [
+   "254",
+   "5510"
+  ],
+  [
+   "254",
+   "5312"
+  ],
+  [
+   "254",
+   "5412"
+  ]
+ ],
+ "columns": [
+  {
+   "name": "palm_oil_tonnes",
+   "item": "257",
+   "element": "5510",
+   "unit": "t"
+  },
+  {
+   "name": "oil_palm_fruit_tonnes",
+   "item": "254",
+   "element": "5510",
+   "unit": "t"
+  },
+  {
+   "name": "oil_palm_area_ha",
+   "item": "254",
+   "element": "5312",
+   "unit": "ha"
+  },
+  {
+   "name": "fruit_yield_kg_per_ha",
+   "item": "254",
+   "element": "5412",
+   "unit": "kg/ha"
+  }
+ ],
+ "status": [
+  "palm_oil_tonnes",
+  "oil_palm_area_ha"
+ ],
+ "ratios": [
+  {
+   "name": "palm_oil_tonnes_per_ha",
+   "top": "palm_oil_tonnes",
+   "bottom": "oil_palm_area_ha",
+   "decimals": 3
+  }
+ ],
+ "summary_extra": [
+  "oil_palm_area_ha",
+  "palm_oil_tonnes_per_ha"
+ ],
+ "former_states": false
+}
