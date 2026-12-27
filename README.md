@@ -17,7 +17,7 @@ Updated annually (see Upkeep). The newest palm oil figures are for 2023. Fruit a
 
 ## Caveats
 
-- **Nigeria's recent figures are rough.** Its oil figures since 2019 are unofficial. The last official figure for the area is from 1995. FAO has estimated it every year since, perhaps too high: the study above, a local one quoting older work, gives smallholders 3 million hectares at most.
+- **Nigeria's recent figures are rough.** Its oil figures since 2019 are unofficial. The last official figure for the area is from 1995. FAO has estimated it every year since, perhaps too high: the study above, which covers one state but quotes older national figures, says smallholders have 3 million hectares at most.
 - **Oil per hectare is a rough guide.** Many areas are estimates or unofficial, Indonesia's included (see the status columns). Honduras's oil looks too high for its fruit: 33% of the weight, against 13% to 24% in other large producers.
 - **Indonesia's output jumps by 46% in 2006.** That looks like a change in counting, though we found no note about it.
 - **Area harvested is not area planted.** It leaves out young trees, and doesn't show how the land was used before. For forest loss, see [tree cover loss by country](https://datahub.io/core/tree-cover-loss).
